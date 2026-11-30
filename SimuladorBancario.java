@@ -95,3 +95,40 @@ public class SimuladorBancario {
             System.out.println("Retiro rechazado por fondos insuficientes. Saldo: $" + saldo);
         }
     }
+
+    static void deshacer() {
+        if (procesadas.isEmpty()) {
+            System.out.println("No hay operaciones para deshacer");
+            return;
+        }
+        Operacion op = procesadas.pop();
+
+        if (op.tipo.equals("Deposito")) {
+            saldo = saldo - op.monto;
+        } else {
+            saldo = saldo + op.monto;
+        }
+        op.estado = "Deshecha";
+        System.out.println("Operacion " + op.id + " deshecha. Saldo: $" + saldo);
+    }
+
+    static void verPendientes() {
+        if (pendientes.isEmpty()) {
+            System.out.println("No hay operaciones pendientes");
+            return;
+        }
+        for (Operacion op : pendientes) {
+            System.out.println(op);
+        }
+    }
+
+    static void verHistorial() {
+        if (historial.isEmpty()) {
+            System.out.println("El historial esta vacio");
+            return;
+        }
+        for (Operacion op : historial) {
+            System.out.println(op);
+        }
+    }
+}
